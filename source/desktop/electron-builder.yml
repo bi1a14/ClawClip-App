@@ -1,0 +1,96 @@
+# electron-builder configuration for ClawClip (Windows x64).
+# Build with:  npm run dist   (from source/desktop)
+#
+# Output goes to ../../release:
+#   ClawClip Setup <version>.exe   NSIS installer (per-user, no admin needed)
+#   ClawClip-<version>-x64.msi     Windows Installer package (WiX)
+#   win-unpacked/                  the app itself (portable folder)
+
+appId: com.clawclip.app
+productName: ClawClip
+copyright: Copyright © 2026 ClawClip
+
+directories:
+  output: ../../release
+  buildResources: build
+
+# Only the Electron shell goes inside app.asar. The Express backend, the built
+# UI and the bundled tools are shipped as plain files under resources/.
+files:
+  - main.js
+  - package.json
+  - "!**/*.map"
+
+extraResources:
+  # The backend + built client UI (source/app), without dev-only or user files.
+  - from: ../app
+    to: app
+    filter:
+      - "**/*"
+      - "!data{,/**}"
+      - "!node_modules/.cache{,/**}"
+      - "!client/node_modules{,/**}"
+      - "!client/src{,/**}"
+      - "!client/index.html"
+      - "!client/vite.config.js"
+      - "!client/package-lock.json"
+      - "!package-lock.json"
+      - "!README.md"
+      - "!Start *.bat"
+      - "!scripts/make-demo.py"
+      - "!**/*.map"
+  # Backend runtime dependencies (Express, multer). Copied as its own entry
+  # because electron-builder always skips the root node_modules of a folder.
+  - from: ../app/node_modules
+    to: app/node_modules
+    filter:
+      - "**/*"
+      - "!.cache{,/**}"
+  # ffmpeg.exe, ffprobe.exe, yt-dlp.exe
+  - from: vendor/win32-x64
+    to: bin
+  # Embedded Python 3.12 with faster-whisper + numpy (local transcription)
+  - from: vendor/python
+    to: python
+
+asar: true
+
+win:
+  icon: build/icon.ico
+  executableName: ClawClip
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: msi
+      arch:
+        - x64
+
+nsis:
+  artifactName: ${productName} Setup ${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: ClawClip
+  uninstallDisplayName: ClawClip
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/uninstallerSidebar.bmp
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  language: 1033
+
+msi:
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ClawClip
+  runAfterFinish: true
+  upgradeCode: 5C7E2B1A-9D34-4F6B-8A10-3E6F2C9D7B41

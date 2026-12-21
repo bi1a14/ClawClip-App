@@ -1,0 +1,4 @@
+# ClawClip Python package dependencies (Python 3.10+).
+# FFmpeg + FFprobe are external tools: put them on PATH or set CLAWCLIP_FFMPEG / CLAWCLIP_FFPROBE.
+faster-whisper>=1.2.0
+numpy>=2.0

@@ -1,0 +1,21 @@
+{
+  "name": "clawclip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClawClip — a local-first video clipping studio. Turn long videos into captioned vertical clips.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js --open",
+    "serve": "node server/index.js",
+    "build": "npm --prefix client run build",
+    "dev:server": "node server/index.js",
+    "dev:client": "npm --prefix client run dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

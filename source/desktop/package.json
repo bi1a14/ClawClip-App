@@ -1,0 +1,24 @@
+{
+  "name": "clawclip-desktop",
+  "productName": "ClawClip",
+  "version": "1.0.1",
+  "description": "ClawClip - your local clipping studio. Turn long videos into captioned short clips, entirely on your PC.",
+  "author": "ClawClip",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "vendor:build": "node scripts/prepare-vendor.mjs",
+    "vendor:check": "node scripts/prepare-vendor.mjs --check",
+    "pack": "npm run vendor:check && electron-builder --win --dir",
+    "dist": "npm run vendor:check && electron-builder --win",
+    "dist:nsis": "npm run vendor:check && electron-builder --win nsis",
+    "dist:msi": "npm run vendor:check && electron-builder --win msi"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

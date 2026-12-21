@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+venv/
+.env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Electron build artifacts
+release/
+dist/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Data directory (user-specific)
+data/
+
+# GitHub Actions
+*.log
+
+# Temporary
+tmp/

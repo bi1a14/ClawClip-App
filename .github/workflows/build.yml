@@ -1,0 +1,108 @@
+name: 🛠️ Build ClawClip
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-desktop:
+    name: Build Desktop Application
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 📦 Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 📥 Install dependencies
+        run: |
+          cd source/desktop
+          npm ci
+
+      - name: 🔨 Build Electron
+        run: |
+          cd source/desktop
+          npm run dist
+        env:
+          # Optional: Code signing certificates
+          # CLAWCLIP_ELECTRON_SIGNING_KEY: ${{ secrets.CLAWCLIP_SIGNING_KEY }}
+          # CLAWCLIP_ELECTRON_SIGNING_PASSWORD: ${{ secrets.CLAWCLIP_SIGNING_PASSWORD }}
+
+      - name: 📁 Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: clawclip-desktop
+          path: source/desktop/release/
+          retention-days: 30
+
+  build-installers:
+    name: Build Installers NSIS + MSI
+    runs-on: windows-latest
+    needs: build-desktop
+    timeout-minutes: 60
+
+    steps:
+      - name: 📥 Download desktop build
+        uses: actions/download-artifact@v4
+        with:
+          name: clawclip-desktop
+          path: ./
+
+      - name: 📦 Build NSIS Installer
+        if: true
+        run: |
+          # NSIS installer is built via npm run dist:nsis
+          cd source/desktop
+          npm run dist:nsis
+          # The installer should be at release/ClawClip Setup 1.0.1.exe
+
+      - name: 📦 Build MSI Installer
+        if: true
+        run: |
+          cd source/desktop
+          npm run dist:msi
+          # The MSI should be at release/ClawClip-1.0.1-x64.msi
+
+      - name: 📤 Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: clawclip-installers
+          path: |
+            release/ClawClip Setup 1.0.1.exe
+            release/ClawClip-1.0.1-x64.msi
+          retention-days: 90
+
+  python-tests:
+    name: Python Sanity Tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 📥 Install Python dependencies
+        run: |
+          cd source/python
+          pip install -e .
+          pip install -r requirements.txt
+
+      - name: 🧪 Run Python tests
+        run: |
+          cd source/python
+          python -m pytest tests/ -v
