@@ -18,8 +18,14 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Data directory (user-specific)
+# Data directory (user-specific) - local-first data
 data/
+source/app/assets/demo/
+
+# Exclude user-specific build artifacts and temp files
+*.exe
+*.msi
+*.sum
 
 # GitHub Actions
 *.log
