@@ -1,4 +1,4 @@
-name: 🛠️ Build ClawClip
+name: Build ClawClip
 
 on:
   push:
@@ -14,22 +14,22 @@ jobs:
     timeout-minutes: 60
 
     steps:
-      - name: 📥 Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 📦 Install Node.js
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: 📥 Install dependencies
+      - name: Install dependencies
         run: |
           cd source/desktop
           npm ci
 
-      - name: 🔨 Build Electron
+      - name: Build Electron
         run: |
           cd source/desktop
           npm run dist
@@ -38,7 +38,7 @@ jobs:
           # CLAWCLIP_ELECTRON_SIGNING_KEY: ${{ secrets.CLAWCLIP_SIGNING_KEY }}
           # CLAWCLIP_ELECTRON_SIGNING_PASSWORD: ${{ secrets.CLAWCLIP_SIGNING_PASSWORD }}
 
-      - name: 📁 Upload artifacts
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: clawclip-desktop
@@ -52,13 +52,13 @@ jobs:
     timeout-minutes: 60
 
     steps:
-      - name: 📥 Download desktop build
+      - name: Download desktop build
         uses: actions/download-artifact@v4
         with:
           name: clawclip-desktop
           path: ./
 
-      - name: 📦 Build NSIS Installer
+      - name: Build NSIS Installer
         if: true
         run: |
           # NSIS installer is built via npm run dist:nsis
@@ -66,14 +66,14 @@ jobs:
           npm run dist:nsis
           # The installer should be at release/ClawClip Setup 1.0.1.exe
 
-      - name: 📦 Build MSI Installer
+      - name: Build MSI Installer
         if: true
         run: |
           cd source/desktop
           npm run dist:msi
           # The MSI should be at release/ClawClip-1.0.1-x64.msi
 
-      - name: 📤 Upload installers
+      - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
           name: clawclip-installers
@@ -88,21 +88,21 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: 📥 Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: 🐍 Setup Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: 📥 Install Python dependencies
+      - name: Install Python dependencies
         run: |
           cd source/python
           pip install -e .
           pip install -r requirements.txt
 
-      - name: 🧪 Run Python tests
+      - name: Run Python tests
         run: |
           cd source/python
           python -m pytest tests/ -v
