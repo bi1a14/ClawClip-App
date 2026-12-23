@@ -1,11 +1,21 @@
 name: Build ClawClip
 
 on:
-  push:
-    branches: [ master, main, develop ]
-  pull_request:
-    branches: [ master, main ]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Zip portable build and publish a GitHub Release'
+        required: false
+        type: boolean
+        default: false
+      release_tag:
+        description: 'Release tag (optional, e.g. v1.0.1; defaults to v<version>)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
 
 jobs:
   parity-tests:
@@ -46,6 +56,8 @@ jobs:
     name: Build Desktop App & Installers
     runs-on: windows-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -80,6 +92,13 @@ jobs:
         working-directory: source/desktop
         run: npm run dist
 
+      - name: Package portable zip for release
+        if: inputs.publish_release == true
+        shell: pwsh
+        run: |
+          $ver = (Get-Content source/desktop/package.json -Raw | ConvertFrom-Json).version
+          Compress-Archive -Path "release/win-unpacked/*" -DestinationPath "release/ClawClip-$ver-win-x64-portable.zip" -Force
+
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
@@ -97,3 +116,22 @@ jobs:
           path: release/win-unpacked/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        if: inputs.publish_release == true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          $ver = (Get-Content source/desktop/package.json -Raw | ConvertFrom-Json).version
+          $tag = if ([string]::IsNullOrWhiteSpace($env:INPUT_RELEASE_TAG)) { "v$ver" } else { $env:INPUT_RELEASE_TAG.Trim() }
+          $files = @(Get-ChildItem -Path release -File | Where-Object { $_.Extension -in '.exe', '.msi', '.zip' } | ForEach-Object { $_.FullName })
+          if ($files.Count -eq 0) { throw "No release assets found in release/" }
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @files --clobber
+          } else {
+            gh release create $tag @files --title "ClawClip $tag" --generate-notes --target $env:GITHUB_SHA
+          }
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release publishing failed" }

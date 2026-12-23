@@ -38,13 +38,11 @@
 
 ## Installation
 
-Pre-built Windows artifacts are produced by the [Build ClawClip GitHub Actions workflow](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml):
+Download the latest Windows build from the [Releases page](https://github.com/bi1a14/ClawClip-App/releases)
 
-- **`clawclip-installers`** artifact:
-  - `ClawClip Setup 1.0.1.exe` — NSIS installer (per-user, no admin required; silent install: `/S`)
-  - `ClawClip-1.0.1-x64.msi` — Windows Installer package (silent install: `msiexec /i "ClawClip-1.0.1-x64.msi" /qn`)
-- **`clawclip-portable`** artifact:
-  - `win-unpacked/` — portable folder; run `ClawClip.exe` without installing
+- `ClawClip Setup 1.0.1.exe` — NSIS installer (per-user, no admin required; silent install: `/S`)
+- `ClawClip-1.0.1-x64.msi` — Windows Installer package (silent install: `msiexec /i "ClawClip-1.0.1-x64.msi" /qn`)
+- `ClawClip-1.0.1-win-x64-portable.zip` (or `clawclip-portable` artifact `win-unpacked/`) — portable edition; extract and run `ClawClip.exe` without installing
 
 > **Note:** Desktop builds are currently **unsigned**, so Windows SmartScreen may show an "Unknown publisher" warning when running the installer or executable.
 
