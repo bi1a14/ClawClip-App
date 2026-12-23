@@ -38,7 +38,7 @@
 
 ## Installation
 
-Download the latest Windows build from the [Releases page](https://github.com/bi1a14/ClawClip-App/releases) (or from workflow artifacts on the [Build ClawClip GitHub Actions page](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml)):
+Download the latest Windows build from the [Releases page](https://github.com/bi1a14/ClawClip-App/releases)
 
 - `ClawClip Setup 1.0.1.exe` — NSIS installer (per-user, no admin required; silent install: `/S`)
 - `ClawClip-1.0.1-x64.msi` — Windows Installer package (silent install: `msiexec /i "ClawClip-1.0.1-x64.msi" /qn`)
