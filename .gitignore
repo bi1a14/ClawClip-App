@@ -27,6 +27,12 @@ source/app/assets/demo/
 *.msi
 *.sum
 
+# GitHub file size limit Exclusion (100MB max) - vendor binaries built by CI
+source/desktop/vendor/win32-x64/
+source/desktop/vendor/python/Lib/site-packages/ctranslate2/
+source/desktop/vendor/python/Lib/site-packages/av-19.0.2.dist-info/
+source/desktop/vendor/python/Lib/site-packages/av.libs/
+
 # GitHub Actions
 *.log
 
