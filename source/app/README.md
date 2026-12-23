@@ -1,6 +1,6 @@
-﻿# ClawClip
+# ClawClip
 
-**Local-first video clipping studio.** Drop in a long video, let ClawClip transcribe it, pick the strongest moments, style them with animated captions and export ready-to-post vertical, square or widescreen MP4s â€” all on your own PC. No accounts, no cloud uploads, no watermarks.
+**Local-first video clipping studio.** Drop in a long video, let ClawClip transcribe it, pick the strongest moments, style them with animated captions and export ready-to-post vertical, square or widescreen MP4s — all on your own PC. No accounts, no cloud uploads, no watermarks.
 
 ---
 
@@ -45,32 +45,32 @@ Notes:
 
 ## How it works
 
-1. **Import** â€” Upload a file (MP4, MOV, MKV, WEBM, M4V or AVI up to 8 GB), paste a video link, or load the bundled demo. You can also drop a video file anywhere on the dashboard.
-2. **Read** â€” ClawClip probes the video, grabs a thumbnail and builds an audio waveform for the timeline.
-3. **Transcribe** â€” Speech is recognized locally with word-level timestamps (faster-whisper, CUDA float16 when available, CPU int8 fallback). Progress and a live "hearing now" preview are shown while it runs; you can leave the tab and come back.
-4. **Find clips** â€” A fast local analysis picks 1â€“6 strong moments (default 2â€“6 depending on video length) with a score, a suggested title, caption and hook. **Find clips** on the workspace header re-picks fresh ones.
-5. **Edit** â€” For every clip:
-   - **Title & hook** â€” rename the clip and edit the on-screen hook banner (turning it on adds it to the export).
-   - **Format** â€” `9:16` (1080Ã—1920), `1:1` (1080Ã—1080) or `16:9` (1920Ã—1080). Changing the format picks a sensible layout.
-   - **Layout** â€” *Fill* crops the video to the frame (zoom up to 3Ã— and drag focus X/Y to choose what stays in view), *Blur* puts the whole video over a blurred backdrop, *Fit* keeps the full frame on a dark background.
-   - **Captions** â€” on/off, one of five styles (*Bold Pop*, *Neon*, *Clean*, *Boxed*, *Minimal*), the number of words per caption line (2â€“7) and an accent colour (six presets or any custom colour). The active word is highlighted and pops as it is spoken.
-   - **Finishing layers (all optional)** â€”
+1. **Import** — Upload a file (MP4, MOV, MKV, WEBM, M4V or AVI up to 8 GB), paste a video link, or load the bundled demo. You can also drop a video file anywhere on the dashboard.
+2. **Read** — ClawClip probes the video, grabs a thumbnail and builds an audio waveform for the timeline.
+3. **Transcribe** — Speech is recognized locally with word-level timestamps (faster-whisper, CUDA float16 when available, CPU int8 fallback). Progress and a live "hearing now" preview are shown while it runs; you can leave the tab and come back.
+4. **Find clips** — A fast local analysis picks 1–6 strong moments (default 2–6 depending on video length) with a score, a suggested title, caption and hook. **Find clips** on the workspace header re-picks fresh ones.
+5. **Edit** — For every clip:
+   - **Title & hook** — rename the clip and edit the on-screen hook banner (turning it on adds it to the export).
+   - **Format** — `9:16` (1080×1920), `1:1` (1080×1080) or `16:9` (1920×1080). Changing the format picks a sensible layout.
+   - **Layout** — *Fill* crops the video to the frame (zoom up to 3× and drag focus X/Y to choose what stays in view), *Blur* puts the whole video over a blurred backdrop, *Fit* keeps the full frame on a dark background.
+   - **Captions** — on/off, one of five styles (*Bold Pop*, *Neon*, *Clean*, *Boxed*, *Minimal*), the number of words per caption line (2–7) and an accent colour (six presets or any custom colour). The active word is highlighted and pops as it is spoken.
+   - **Finishing layers (all optional)** —
      - **Effects**: *Handheld* (subtle camera shake), *Flash* (pulsing bright flashes), *Vignette*, *Film grain* or *Mono* (black & white). Applied to the footage under captions and overlays.
-     - **Text overlays**: up to 10 free-positioned titles, kickers and subtitles per clip with their own start/end, size, text/box colour, box opacity and one of nine frame anchors. Styles: *Subtitle* (outlined), *Big title* (uppercase headline) and *Kicker* (spaced label) â€” enough for the reference video's title-card looks. With box opacity at 0 the text is outlined instead of boxed.
+     - **Text overlays**: up to 10 free-positioned titles, kickers and subtitles per clip with their own start/end, size, text/box colour, box opacity and one of nine frame anchors. Styles: *Subtitle* (outlined), *Big title* (uppercase headline) and *Kicker* (spaced label) — enough for the reference video's title-card looks. With box opacity at 0 the text is outlined instead of boxed.
      - **B-roll**: upload images (PNG/JPG/WebP) or videos (MP4/MOV/WebM/MKV) and pin them over a time range as a full-frame cutaway, top/bottom half, middle band or corner card, with *cover* (crop to fill) or *contain* (letterbox) fit. B-roll audio is never used and the main clip's audio keeps playing.
      - **Logo watermark** (project-wide): upload a transparent PNG/logo, pick a corner, opacity and size. It is drawn on every clip of the project; changing it marks exported clips as **Edited**. Image/video assets can be removed again once no clip or watermark uses them.
-   - **Timeline** â€” click to seek, drag the lime handles to trim the start and end, or use the clips/transcript tabs to add a new clip from any transcript line or delete one. The `+ Add clip` button adds a clip from the current playhead position.
+   - **Timeline** — click to seek, drag the lime handles to trim the start and end, or use the clips/transcript tabs to add a new clip from any transcript line or delete one. The `+ Add clip` button adds a clip from the current playhead position.
    - Changes autosave and update the live preview instantly (including effects, text overlays, B-roll and watermark). Editing a clip that was already exported marks it **Edited** (stale): the old file stays available under **View old export** until you re-export. The workspace header also shows a session timer.
-6. **Export** â€” **Export clip** renders the selected clip; **Export all** renders every clip that is new or edited. Rendering uses ffmpeg with burned-in captions, hook and text overlays (styled ASS subtitles), the chosen look effect, B-roll and watermark layers, normalised audio (`loudnorm`, AAC 192 kbps) and a fast-start H.264 MP4. A result window shows the finished file playing, its size and render time, with **Download MP4** and **Show in folder**.
-7. **Automatic cleanup** â€” once every clip in the project has been exported and is up to date, ClawClip safely removes leftover temporary files (extracted audio, partial transcripts, abandoned uploads, interrupted export scratch folders and orphaned exports). Source videos, project media, uploaded assets and your finished exports are never deleted. A toast confirms what was cleaned.
+6. **Export** — **Export clip** renders the selected clip; **Export all** renders every clip that is new or edited. Rendering uses ffmpeg with burned-in captions, hook and text overlays (styled ASS subtitles), the chosen look effect, B-roll and watermark layers, normalised audio (`loudnorm`, AAC 192 kbps) and a fast-start H.264 MP4. A result window shows the finished file playing, its size and render time, with **Download MP4** and **Show in folder**.
+7. **Automatic cleanup** — once every clip in the project has been exported and is up to date, ClawClip safely removes leftover temporary files (extracted audio, partial transcripts, abandoned uploads, interrupted export scratch folders and orphaned exports). Source videos, project media, uploaded assets and your finished exports are never deleted. A toast confirms what was cleaned.
 
 ### Keyboard shortcuts (workspace)
 
 | Key | Action |
 | --- | --- |
 | `Space` | Play / pause the selected clip |
-| `â†` / `â†’` | Nudge the playhead back / forward 1 second |
-| `Shift` + `â†` / `â†’` | Nudge 0.1 second |
+| `←` / `→` | Nudge the playhead back / forward 1 second |
+| `Shift` + `←` / `→` | Nudge 0.1 second |
 | `Esc` | Close dialogs / cancel renaming |
 
 ---
@@ -95,7 +95,7 @@ data/
     <projectId>-audio.wav  extracted audio used for transcription (removed when done)
     <projectId>-transcript.json  temporary word-timed transcript (removed when done)
   media/<projectId>/exports/
-    <clipId>.mp4           rendered clips â€” these are your finished videos
+    <clipId>.mp4           rendered clips — these are your finished videos
 ```
 
 - **Deleting a project** in ClawClip removes its metadata, media and exported files from this folder.
@@ -109,11 +109,11 @@ data/
 
 Open **Engine settings** from the dashboard sidebar or the gear button in the workspace header:
 
-- **Spoken language** â€” *Auto-detect the spoken language* (right for most videos) or a specific language. Choosing the language speeds transcription up a little and can improve accuracy; the English-only model variant is used automatically when it is cached.
-- **Whisper model** â€” `tiny`, `base`, `small` (default), `medium`, `large-v3`. Bigger models are more accurate but slower and need more VRAM/RAM and a larger one-time download. Models marked as already on this PC start instantly; the others download once.
-- **Video encoder** â€” *Auto* (prefers NVENC when the PC has it, otherwise x264), *NVIDIA NVENC* (only selectable when detected) or CPU x264. NVENC renders long or high-resolution clips much faster.
-- **Storage hygiene** â€” *Clean up after export* (on by default) runs the automatic temp cleanup described above when a project's exports finish; **Clean now** runs the same safe cleanup immediately and reports how much temp data is reclaimable.
-- **On this PC / Where files are saved** â€” read-only summary of detected engines (ffmpeg, NVENC, CUDA, cached speech models) and the data folder, with a refresh button.
+- **Spoken language** — *Auto-detect the spoken language* (right for most videos) or a specific language. Choosing the language speeds transcription up a little and can improve accuracy; the English-only model variant is used automatically when it is cached.
+- **Whisper model** — `tiny`, `base`, `small` (default), `medium`, `large-v3`. Bigger models are more accurate but slower and need more VRAM/RAM and a larger one-time download. Models marked as already on this PC start instantly; the others download once.
+- **Video encoder** — *Auto* (prefers NVENC when the PC has it, otherwise x264), *NVIDIA NVENC* (only selectable when detected) or CPU x264. NVENC renders long or high-resolution clips much faster.
+- **Storage hygiene** — *Clean up after export* (on by default) runs the automatic temp cleanup described above when a project's exports finish; **Clean now** runs the same safe cleanup immediately and reports how much temp data is reclaimable.
+- **On this PC / Where files are saved** — read-only summary of detected engines (ffmpeg, NVENC, CUDA, cached speech models) and the data folder, with a refresh button.
 
 ---
 
@@ -160,7 +160,7 @@ data/                   your library and exports (created on first run)
 
 ---
 
-ClawClip v1.0 Â· Local-first Â· Everything stays on this PC.
+ClawClip v1.0.1 · Local-first · Everything stays on this PC.
 
 ---
 

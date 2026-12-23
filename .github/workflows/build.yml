@@ -2,107 +2,98 @@ name: Build ClawClip
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ master, main, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ master, main ]
   workflow_dispatch:
 
 jobs:
-  build-desktop:
-    name: Build Desktop Application
-    runs-on: windows-latest
-    timeout-minutes: 60
+  parity-tests:
+    name: JS/Python Parity Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Install Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Install dependencies
-        run: |
-          cd source/desktop
-          npm ci
-
-      - name: Build Electron
-        run: |
-          cd source/desktop
-          npm run dist
-        env:
-          # Optional: Code signing certificates
-          # CLAWCLIP_ELECTRON_SIGNING_KEY: ${{ secrets.CLAWCLIP_SIGNING_KEY }}
-          # CLAWCLIP_ELECTRON_SIGNING_PASSWORD: ${{ secrets.CLAWCLIP_SIGNING_PASSWORD }}
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: clawclip-desktop
-          path: source/desktop/release/
-          retention-days: 30
-
-  build-installers:
-    name: Build Installers NSIS + MSI
-    runs-on: windows-latest
-    needs: build-desktop
-    timeout-minutes: 60
-
-    steps:
-      - name: Download desktop build
-        uses: actions/download-artifact@v4
-        with:
-          name: clawclip-desktop
-          path: ./
-
-      - name: Build NSIS Installer
-        if: true
-        run: |
-          # NSIS installer is built via npm run dist:nsis
-          cd source/desktop
-          npm run dist:nsis
-          # The installer should be at release/ClawClip Setup 1.0.1.exe
-
-      - name: Build MSI Installer
-        if: true
-        run: |
-          cd source/desktop
-          npm run dist:msi
-          # The MSI should be at release/ClawClip-1.0.1-x64.msi
-
-      - name: Upload installers
-        uses: actions/upload-artifact@v4
-        with:
-          name: clawclip-installers
-          path: |
-            release/ClawClip Setup 1.0.1.exe
-            release/ClawClip-1.0.1-x64.msi
-          retention-days: 90
-
-  python-tests:
-    name: Python Sanity Tests
-    runs-on: windows-latest
-    timeout-minutes: 30
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install Python dependencies
+      - name: Install Python package
         run: |
-          cd source/python
-          pip install -e .
-          pip install -r requirements.txt
+          pip install -r source/python/requirements.txt
+          pip install -e source/python
+          python -m clawclip --version
 
-      - name: Run Python tests
+      - name: Compile-check Python sources
+        run: python -m compileall -q source/python/clawclip source/app/scripts
+
+      - name: Run JS/Python parity test
+        shell: bash
         run: |
-          cd source/python
-          python -m pytest tests/ -v
+          node source/python/tests/js_reference.mjs source/python/tests/sample_fixture.json > "$RUNNER_TEMP/js_reference.json"
+          python source/python/tests/test_parity.py source/python/tests/sample_fixture.json "$RUNNER_TEMP/js_reference.json"
+
+  build-desktop:
+    name: Build Desktop App & Installers
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install app dependencies and build client UI
+        working-directory: source/app
+        run: |
+          npm ci
+          npm --prefix client ci
+          npm run build
+
+      - name: Install desktop dependencies
+        working-directory: source/desktop
+        run: npm ci
+
+      - name: Prepare vendor binaries
+        working-directory: source/desktop
+        run: npm run vendor:build
+
+      - name: Build Electron app and installers
+        working-directory: source/desktop
+        run: npm run dist
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: clawclip-installers
+          path: |
+            release/*.exe
+            release/*.msi
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: clawclip-portable
+          path: release/win-unpacked/
+          if-no-files-found: error
+          retention-days: 30

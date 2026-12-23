@@ -131,7 +131,7 @@ async function runProbes() {
   const pkg = readJson(path.join(ROOT_DIR, 'package.json'), {}) || {};
   const cachedModels = findCachedModels();
   return {
-    app: { version: pkg.version || '1.0.0' },
+    app: { version: pkg.version || '1.0.1' },
     platform: process.platform,
     arch: process.arch,
     node: process.version,

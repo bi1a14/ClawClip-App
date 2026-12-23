@@ -134,7 +134,7 @@ function Sidebar({ projects, system, systemError, onOpenSettings, onHome }) {
 
       <div className="sidebar-foot">
         <EngineCard system={system} systemError={systemError} onOpenSettings={onOpenSettings} />
-        <span className="side-version">ClawClip v1.0 · Local-first</span>
+        <span className="side-version">ClawClip v1.0.1 · Local-first</span>
       </div>
     </aside>
   );

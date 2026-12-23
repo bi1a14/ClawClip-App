@@ -285,7 +285,7 @@ try {
   log('\n[8] App version');
   const ver = await app.evaluate(({ app: a }) => ({ version: a.getVersion(), name: a.getName(), userData: a.getPath('userData'), packaged: a.isPackaged }));
   notes.push(`app: ${JSON.stringify(ver)}`);
-  check(ver.version === '1.0.0', 'app version 1.0.0', ver.version);
+  check(ver.version === '1.0.1', 'app version 1.0.1', ver.version);
   check(ver.name === 'ClawClip', 'app name ClawClip', ver.name);
   check(path.resolve(ver.userData).toLowerCase() === path.resolve(profileDir).toLowerCase(), 'userData respects --user-data-dir', ver.userData);
 } catch (err) {

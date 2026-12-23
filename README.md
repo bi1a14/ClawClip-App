@@ -1,254 +1,202 @@
-# 🎥 ClawClip - Local Video Clipping Studio
+# ClawClip — Local Video Clipping Studio
 
-[![Windows](https://img.shields.io/badge/Windows-10/11-blue?logo=windows)](https://img.shields.io/badge/Windows-10/11-blue)
-[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-green.svg)](https://img.shields.io/badge/Version-1.0.1-green)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![E2E Tests](https://img.shields.io/badge/E2E-Passed-brightgreen)](https://github.com/your-username/ClawClip-App/actions)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-blue?logo=windows)](https://github.com/bi1a14/ClawClip-App)
+[![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-green.svg)](https://github.com/bi1a14/ClawClip-App)
+[![Build ClawClip](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml/badge.svg)](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml)
 
-## 📢 Important: Read This Before Use
+**ClawClip** is a **local-first video clipping studio** that turns long videos into captioned short clips directly on your PC. All processing happens locally — no accounts and no cloud uploads of your videos.
 
-**⚠️ CLAWCLIP IS INSTALLED AND WORKING v1.0.1**
+> **Version:** `1.0.1` · **Platform:** Windows 10/11 (x64) for the packaged desktop app (the `source/app` web app and `source/python` toolkit also run on Node.js 20+ / Python 3.10+).
 
-ClawClip is already installed on your system at:
-- **Installation Path:** `C:\Users\USER\AppData\Local\Programs\ClawClip`
-- **Executable:** `C:\Users\USER\AppData\Local\Programs\ClawClip\ClawClip.exe`
-- **Data Folder:** `C:\Users\USER\AppData\Roaming\ClawClip\data`
+---
 
-All features are verified and functional:
-- ✅ Fully automated online B-roll (auto-keyword extraction + Unsplash search)
-- ✅ Manual URL B-roll
-- ✅ Local B-roll upload (PNG/JPG/WebP/MP4/MOV/WebM/MKV)
-- ✅ 6 Video effects (none/shake/flash/vignette/grain/mono)
-- ✅ Text overlays with captions (9 positions)
-- ✅ Watermark (corner/opacity/scale controls)
-- ✅ Auto-cleanup and storage hygiene
-- ✅ Session timer
-- ✅ All 3 build types (portable / NSIS installer / MSI)
-
-## 📖 Project Overview
-
-**ClawClip** is a **local-first video clipping studio** that turns long videos into captioned vertical clips directly on your PC. All processing happens locally — no cloud uploads, no privacy concerns.
-
-### Key Features
+## Key Features
 
 | Feature | Description |
-|---------|-------------|
-| **Automated B-roll** | Auto-keyword extraction from transcript, Unsplash stock media search, auto-download and add B-roll layers |
-| **Manual B-roll** | Upload images (PNG/JPG/WebP) or videos (MP4/MOV/WebM/MKV) up to 200MB |
-| **6 Video Effects** | Shake, flash, vignette, grain, mono, or none |
-| **Text Overlays** | Title/kicker/plain captions with 9 position options |
-| **Watermark** | Project-level logo with opacity and scale controls |
-| **Auto-cleanup** | Automatic removal of temp files aged 5+ minutes |
-| **Session Timer** | Track recording/clipping sessions |
-| **Storage Hygiene** | Monitor and clean storage usage |
+| --- | --- |
+| **Local Transcription** | Word-level speech recognition with `faster-whisper` (CUDA float16 when available, CPU int8 fallback) |
+| **Heuristic Clip Finder** | Picks 1–6 strong highlight windows (with score, title, caption, and hook) from the transcript |
+| **Video Link Import** | Optional URL import via `yt-dlp`, plus drag-and-drop or file upload |
+| **Animated Captions** | 5 presets (*Bold Pop*, *Neon*, *Clean*, *Boxed*, *Minimal*), adjustable words per line and accent color |
+| **Formats & Layouts** | Export `9:16` (1080×1920), `1:1` (1080×1080), or `16:9` (1920×1080) with *Fill*, *Blur*, or *Fit* layout |
+| **Local B-roll** | Upload images (PNG/JPG/JPEG/WebP) or videos (MP4/MOV/WebM/MKV/M4V) up to 200 MB as cutaways or cards |
+| **6 Look Effects** | *None*, *Handheld* (`shake`), *Flash*, *Vignette*, *Film grain*, and *Mono* |
+| **Text Overlays** | Up to 10 overlays per clip (*Subtitle*, *Big title*, *Kicker*) with 9 anchor positions |
+| **Logo Watermark** | Project-wide image watermark with corner, opacity, and scale controls |
+| **Storage Hygiene** | Auto-cleanup removes stale temp files (5+ minutes old) and orphaned exports after exporting finishes |
+| **Session Timer** | Tracks time spent on the active project during the current session |
 
-### Technical Highlights
+### Supported Formats & Limits
 
-- **Local-First**: All processing on your PC — no data leaves your machine
-- **FFmpeg-based**: Professional-grade video encoding and effects
-- **Whisper transcription**: Automatic speech-to-text for captions
-- **Python+render pipeline**: NVENC + x264 encoding with fallback
-- **Electron desktop app**: Modern UI with Node.js backend
-- **NSIS installer + MSI + Portable**: Three distribution formats
+- **Input videos:** MP4, MOV, MKV, WebM, M4V, AVI (up to 8 GB upload limit)
+- **Assets (B-roll / watermark):** PNG, JPG, JPEG, WebP images; MP4, MOV, WebM, MKV, M4V videos (up to 200 MB per file; watermarks require an image)
+- **Output:** H.264 / AAC MP4 (`loudnorm` audio, fast-start), in `9:16`, `1:1`, or `16:9`
+- **Encoders:** NVIDIA NVENC when detected, with automatic CPU (`x264`) fallback
 
-### Supported Input/Output
+---
 
-- **Input**: MP4, MOV, WebM, MKV, M4V video files
-- **Output**: MP4 (9:16 vertical format)
-- **Max file size**: 8GB upload, 200MB asset limit
-- **Trimming**: Precise start/end time selection
-- **Effects**: 6 preset look filters
-- **Captions**: Burned-in with custom styling
+## Installation
 
-## 🚀 Installation
+Pre-built Windows artifacts are produced by the [Build ClawClip GitHub Actions workflow](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml):
 
-### Option 1: Use Installed Version (Recommended)
+- **`clawclip-installers`** artifact:
+  - `ClawClip Setup 1.0.1.exe` — NSIS installer (per-user, no admin required; silent install: `/S`)
+  - `ClawClip-1.0.1-x64.msi` — Windows Installer package (silent install: `msiexec /i "ClawClip-1.0.1-x64.msi" /qn`)
+- **`clawclip-portable`** artifact:
+  - `win-unpacked/` — portable folder; run `ClawClip.exe` without installing
 
-ClawClip is already installed on your system:
+> **Note:** Desktop builds are currently **unsigned**, so Windows SmartScreen may show an "Unknown publisher" warning when running the installer or executable.
 
-```powershell
-# Launch ClawClip
-Start-Process "C:\Users\USER\AppData\Local\Programs\ClawClip\ClawClip.exe"
+User data for the desktop app is stored in `%APPDATA%\ClawClip\data` (override with `CLAWCLIP_DATA`).
 
-# Or simply search for "ClawClip" in your Start menu
-```
+---
 
-The installed version (v1.0.1) includes all features and your data is preserved at:
-- `C:\Users\USER\AppData\Roaming\ClawClip\data`
-
-### Option 2: Portable Edition
-
-1. Download from: `C:\Users\USER\Desktop\ClawClip-App\release\win-unpacked\`
-2. Extract the zip/tar.gz
-3. Run `ClawClip.exe` - no installation required
-4. Data stored in the same directory
-
-### Option 3: NSIS Installer
-
-```powershell
-# Install from: C:\Users\USER\Desktop\ClawClip-App\release\ClawClip Setup 1.0.0.exe
-# Silent install: ClawClip Setup 1.0.0.exe /S
-
-# NSIS silent install → E2E → silent uninstall: PASS (exit 0, shortcuts created/removed)
-```
-
-### Option 4: MSI Installer
-
-```powershell
-# Install from: C:\Users\USER\Desktop\ClawClip-App\release\ClawClip-1.0.0-x64.msi
-# Silent install: msiexec /i "ClawClip-1.0.0-x64.msi" /qn
-
-# MSI silent install → E2E → silent uninstall: PASS (exit 0, shortcuts created/removed, app data preserved)
-```
-
-## 🛠️ Building from Source
+## Building from Source
 
 ### Prerequisites
 
-- **Windows 10/11** (64-bit)
-- **Node.js** v20+ 
-- **Python** 3.12+
-- **FFmpeg** (bundled in app)
-- **Python dependencies**: `pip install -r requirements.txt`
+- **Windows 10/11 (x64)** for packaging the desktop app and running `prepare-vendor.mjs` (uses `curl.exe` and `tar.exe`)
+- **Node.js 20+**
+- **Python 3.12+** with `pip` (for `npm run vendor:build`; the standalone `source/python` toolkit supports Python 3.10+)
+- For running `source/app` directly without the packaged desktop app: `ffmpeg`, `ffprobe`, Python with `faster-whisper`, and optionally `yt-dlp` on `PATH`
 
-### Build Steps
-
-#### 1. Clone the Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/ClawClip-App.git
+git clone https://github.com/bi1a14/ClawClip-App.git
 cd ClawClip-App
 ```
 
-#### 2. Install Dependencies
+### 2. Run the Web App (`source/app`)
 
 ```bash
-# Frontend dependencies
-cd client && npm install
-
-# Backend dependencies
-cd server && pip install -r requirements.txt
-
-# Python CLI package
-cd python && pip install -e .
+cd source/app
+npm install
+npm --prefix client install
+npm run build        # builds client/dist
+npm start            # starts the server on http://127.0.0.1:4317 and opens the browser
 ```
 
-#### 3. Build the Application
+Other useful scripts in `source/app`:
+- `npm run serve` — start the server without opening a browser
+- `npm run dev:server` — run the Express backend
+- `npm run dev:client` — run the Vite dev server for `client/`
+
+On Windows, you can also double-click `source/app/Start ClawClip.bat`.
+
+> The optional demo clip (`source/app/assets/demo/demo.mp4`) is excluded from git. Run `python source/app/scripts/make-demo.py` if you want to generate it locally.
+
+### 3. Build the Windows Desktop App & Installers (`source/desktop`)
+
+Make sure `source/app` dependencies are installed and `source/app/client/dist` is built (step 2), then:
+
+```powershell
+cd source/desktop
+npm ci
+npm run vendor:build   # downloads ffmpeg, ffprobe, yt-dlp, and embedded Python 3.12 + faster-whisper
+npm run dist           # builds portable win-unpacked/, NSIS .exe, and MSI .msi into ../../release/
+```
+
+Targeted build scripts in `source/desktop`:
+- `npm run vendor:check` — verify `vendor/` is complete
+- `npm run pack` — unpacked portable build only (`release/win-unpacked/`)
+- `npm run dist:nsis` — NSIS installer only (`release/ClawClip Setup 1.0.1.exe`)
+- `npm run dist:msi` — MSI installer only (`release/ClawClip-1.0.1-x64.msi`)
+- `npm start` — launch Electron in development mode
+
+### 4. Install the Python Toolkit (`source/python`)
 
 ```bash
-# Build Electron app
-cd source/desktop && npm run dist
-
-# Or build specific installer types:
-# npm run dist:nsis  → NSIS installer
-# npm run dist:msi   → MSI installer  
-# npm run dist:unpacked  → Portable zip
+cd source/python
+pip install -r requirements.txt
+pip install -e .
+clawclip --version
 ```
 
-#### 3. Run Development Mode
+---
+
+## Running Tests
+
+### JS / Python Parity Test
+
+Verifies that `source/python/clawclip` produces matching clip picks, scores, sentences, layouts, and ASS subtitle bytes compared to `source/app`:
 
 ```bash
-# Start development server
-cd source/desktop && npm run dev
-
-# Or start just the server
-cd source/app && npm run start
+node source/python/tests/js_reference.mjs source/python/tests/sample_fixture.json > /tmp/js_reference.json
+python3 source/python/tests/test_parity.py source/python/tests/sample_fixture.json /tmp/js_reference.json
 ```
 
-### 5. Run Tests
+### Optional Desktop E2E Smoke Test
 
-```bash
-# Python sanity tests
-cd python && python -m pytest tests/
+`source/desktop/scripts/e2e-smoke.mjs` drives Electron via `playwright-core` (install `playwright-core` in a separate scratch folder first) against a sandboxed data/profile directory:
 
-# E2E tests
-cd source/desktop && npm run test:e2e
+```powershell
+node source\desktop\scripts\e2e-smoke.mjs <exe> <appDirOrDash> <dataDir> <profileDir> <outDir> [ffmpegExe]
 ```
 
-## 📁 Repository Structure
+See the header comments in `source/desktop/scripts/e2e-smoke.mjs` for examples.
 
-```
+---
+
+## Repository Structure
+
+```text
 ClawClip-App/
+├── .github/workflows/
+│   └── build.yml               # CI: JS/Python parity tests + Windows desktop/installer builds
 ├── source/
-│   ├── desktop/        # Electron app source (packaging)
-│   ├── app/            # Electron app source (core)
-│   │   ├── server/     # Node.js API server
-│   │   └── shared/     # Shared utilities (captions, constants)
-│   └── python/         # Python package (render/transcribe pipeline)
-│       └── clawclip/   # Main Python package
-│           ├── __init__.py
-│           ├── render.py    # FFmpeg render pipeline
-│           ├── transcribe.py # Whisper transcription
-│           ├── clipfinder.py # Auto-clipping logic
-│           ├── constants.py # Constants and presets
-│           ├── media.py     # Media processing
-│           ├── captions.py  # Caption generation
-│           ├── pipeline.py  # End-to-end pipeline
-│           └── __main__.py  # CLI entry point
-│── release/            # Pre-built installers
-│   ├── ClawClip Setup 1.0.1.exe    # NSIS installer
-│   ├── ClawClip-1.0.1-x64.msi     # MSI installer
-│   └── win-unpacked/                # Portable edition
-│── source/desktop/package.json  # Build configuration
-│── source/python/pyproject.toml # Python package config
-│── LICENSE                      # Apache License 2.0
-│── README.md                    # This file
-│── .github/                     # GitHub Actions
-│   └── workflows/
-│       └── build.yml          # CI/CD build workflow
-└── README.md                    # Project documentation
+│   ├── app/                    # Express backend + React/Vite studio UI
+│   │   ├── client/             # Frontend (React 19 + Vite)
+│   │   ├── server/             # Local API, clip finder, ASS builder, FFmpeg renderer, cleanup
+│   │   ├── shared/             # Shared presets, layouts, effects, text/B-roll/watermark specs
+│   │   ├── scripts/            # transcribe.py and make-demo.py
+│   │   ├── README.md           # Detailed web app guide
+│   │   └── Start ClawClip.bat  # One-click Windows launcher
+│   ├── desktop/                # Electron shell & Windows packaging
+│   │   ├── build/              # App icons and installer sidebar assets
+│   │   ├── scripts/            # prepare-vendor.mjs and e2e-smoke.mjs
+│   │   ├── vendor/
+│   │   │   └── VERSIONS.json   # Tested third-party tool versions (binaries are gitignored)
+│   │   ├── electron-builder.yml
+│   │   └── main.js
+│   └── python/                 # Standalone pure-Python port of the ClawClip engine
+│       ├── clawclip/           # transcribe, clipfinder, captions, render, pipeline, CLI
+│       ├── tests/              # js_reference.mjs, test_parity.py, sample_fixture.json
+│       ├── pyproject.toml
+│       ├── requirements.txt
+│       └── README.md
+├── LICENSE
+└── README.md
 ```
 
-## 🤝 Contributing
+Generated directories excluded from git:
+- `release/` — packaged installers and `win-unpacked/`
+- `source/desktop/vendor/win32-x64/` and `source/desktop/vendor/python/` — downloaded by `npm run vendor:build`
+- `source/app/client/dist/` — built by `npm run build`
+- `source/app/assets/demo/` — optional demo video generated by `make-demo.py`
+- `data/` — local user projects, media, and exports
 
-Since this is Apache 2.0 licensed, you're free to:
+---
 
-- ✅ Use commercially (no restrictions)
-- ✅ Modify and redistribute
-- ✅ Submit pull requests
-- ✅ Use in commercial products
-
-**⚠️ However**: The original source videos and user data are local-first and private. Do not upload user content to public repositories.
-
-### Pull Request Guidelines
+## Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch (`git checkout -b feature/your-change`)
+3. Commit your changes
+4. Push your branch and open a Pull Request
 
-## 🐛 Known Issues & Roadmap
+Please do not commit user videos, local `data/` directories, `release/` builds, or `source/desktop/vendor/` binaries.
 
-### Current Status (v1.0.1)
+---
 
-- ✅ All core features working
-- ✅ All 3 build types E2E-passed
-- ✅ Live data directory preserved
-- ⚠️ Fully automated online B-roll requires Unsplash API key setup
+## License
 
-### Planned Enhancements
-
-- 🔄 Cloud sync (optional, encrypted)
-- 🎨 More effect presets
-- 📱 Mobile companion app
-- ⏱️ Enhanced session analytics
-- 🌐 Multi-language support
-
-## 📞 Support
-
-- **Issues**: GitHub Issues
-- **Documentation**: This README
-- **Contact**: Check the installed app about screen
+See [LICENSE](LICENSE) for details.
 
 ---
 
 <div align="center">
 
-**ClawClip v1.0.1** — Turn long videos into captioned vertical clips, locally on your PC.
+**ClawClip v1.0.1** — Turn long videos into captioned clips, locally on your PC.
 
 </div>
-
----
-*Generated for GitHub repository: ClawClip-App*
-*License: Apache 2.0 — Free to use, modify, and distribute (non-commercial restriction applies to original brand assets)*

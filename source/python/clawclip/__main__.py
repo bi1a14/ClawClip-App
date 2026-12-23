@@ -125,7 +125,7 @@ def _cmd_make(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="clawclip", description="ClawClip local video clipping toolkit")
-    parser.add_argument("--version", action="version", version="clawclip 1.0.0")
+    parser.add_argument("--version", action="version", version="clawclip 1.0.1")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("transcribe", help="transcribe a video/audio file with faster-whisper")
