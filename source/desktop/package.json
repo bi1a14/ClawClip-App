@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "description": "ClawClip - your local clipping studio. Turn long videos into captioned short clips, entirely on your PC.",
   "author": "ClawClip",
-  "license": "UNLICENSED",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "type": "module",
   "main": "main.js",

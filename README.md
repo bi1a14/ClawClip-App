@@ -3,6 +3,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-blue?logo=windows)](https://github.com/bi1a14/ClawClip-App)
 [![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-green.svg)](https://github.com/bi1a14/ClawClip-App)
 [![Build ClawClip](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml/badge.svg)](https://github.com/bi1a14/ClawClip-App/actions/workflows/build.yml)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-orange.svg)](LICENSE)
 
 **ClawClip** is a **local-first video clipping studio** that turns long videos into captioned short clips directly on your PC. All processing happens locally — no accounts and no cloud uploads of your videos.
 
@@ -191,7 +192,13 @@ Please do not commit user videos, local `data/` directories, `release/` builds, 
 
 ## License
 
-See [LICENSE](LICENSE) for details.
+ClawClip is licensed under the **PolyForm Noncommercial License 1.0.0** (`PolyForm-Noncommercial-1.0.0`). See [LICENSE](LICENSE) for the full terms.
+
+- You may **use, fork, modify, and redistribute** this software for **noncommercial purposes** (personal use, hobby projects, education, research, nonprofits, and government use).
+- **Commercial use is not permitted** without separate permission from the project owner.
+- Third-party tools downloaded or bundled at build time (such as FFmpeg, `yt-dlp`, Python, and `faster-whisper`) remain under their respective licenses.
+
+Required Notice: Copyright © 2026 ClawClip (https://github.com/bi1a14/ClawClip-App)
 
 ---
 
